@@ -1,0 +1,31 @@
+services:
+  broker-mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: broker-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      # CORREÇÃO: Caminho correto da imagem oficial eclipse-mosquitto
+      - ./iots/mosquitto.conf:/mosquitto/config/mosquitto.conf:z #:z adicionado devido questoes de segurança do FEdora
+
+  sirene-alarme:
+    build:
+      context: .
+      dockerfile: ./iots/Dockerfile
+    container_name: sirene-alarme
+    depends_on:
+      - broker-mosquitto
+    # CORREÇÃO: Força o contêiner a agir como um Publisher em loop (a cada 5 seg)
+    command: sh -c "while true; do mosquitto_pub -h broker-mosquitto -t 'alarme/status' -m 'LIGADO'; sleep 5; done"
+    
+  middleware-sub:
+    build:
+      context: .
+      dockerfile: ./iots/Dockerfile
+    container_name: middleware-sub
+    volumes: 
+      - ./data:/usr/src/iot/data
+    depends_on:
+      - broker-mosquitto
+    # CORREÇÃO: Força o contêiner a agir como Subscriber escutando o tópico
+    command: mosquitto_sub -h broker-mosquitto -t 'alarme/status' -v

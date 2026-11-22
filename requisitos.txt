@@ -1,0 +1,16 @@
+O que eu vou fazer:
+
+Então vamo pensar numa variável booleana(True ou False) e a partir daí tomar ações (alarme, siredes, etc) ou não fazer nada.
+
+Acionar mecanismos de dissuasão (sirenes, iluminação e mensagens de voz), 
+comunicar as ocorrências e ações tomadas ao proprietário e armazenar todo o histórico em banco de dados.
+
+hardwares:
+	Iot - sirene, iluminação
+	servidor - raspherry py
+	servidor de armazenamento
+
+Software: 
+	usar o asterisk pra centralizar as soliticações, e direcionamentos aos dispositivos IoT
+	SIP - pra enviar as mensagens, simular envio das mensagens por bot no telegram e envio por SMS ?
+	Home Assistant ??
