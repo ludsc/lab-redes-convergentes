@@ -5,27 +5,112 @@ services:
     ports:
       - "1883:1883"
     volumes:
-      # CORREÇÃO: Caminho correto da imagem oficial eclipse-mosquitto
-      - ./iots/mosquitto.conf:/mosquitto/config/mosquitto.conf:z #:z adicionado devido questoes de segurança do FEdora
+      - ./iots/mosquitto.conf:/mosquitto/config/mosquitto.conf:z
+    networks:
+      - rede-seguranca
 
-  sirene-alarme:
+  db-mysql:
+    image: mysql:8.0
+    container_name: db-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: seguranca_residencial
+      MYSQL_USER: lucas
+      MYSQL_PASSWORD: senha_segura
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./storage/init.sql:/docker-entrypoint-initdb.d/init.sql:z
+      - mysql_data:/var/lib/mysql
+    networks:
+      - rede-seguranca
+
+  middleware:
+    build:
+      context: ./middleware
+    container_name: middleware
+    depends_on:
+      - broker-mosquitto
+      - db-mysql
+      - server-asterisk
+    environment:
+      MQTT_HOST: broker-mosquitto
+      DB_HOST: db-mysql
+      DB_USER: lucas
+      DB_PASS: senha_segura
+      DB_NAME: seguranca_residencial
+    volumes:
+      - asterisk_spool:/spool
+    networks:
+      - rede-seguranca
+  server-asterisk:
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
+    container_name: server-asterisk
+    ports:
+      - "5060:5060/udp"
+      - "10000-10020:10000-10020/udp"
+    volumes:
+      - asterisk_spool:/var/spool/asterisk/outgoing
+    networks:
+      - rede-seguranca
+
+  # Atuador 1: Sirene (agora como Subscriber, reagindo ao middleware)
+  atuador-sirene:
     build:
       context: .
       dockerfile: ./iots/Dockerfile
-    container_name: sirene-alarme
+    container_name: atuador-sirene
     depends_on:
       - broker-mosquitto
-    # CORREÇÃO: Força o contêiner a agir como um Publisher em loop (a cada 5 seg)
-    command: sh -c "while true; do mosquitto_pub -h broker-mosquitto -t 'alarme/status' -m 'LIGADO'; sleep 5; done"
-    
-  middleware-sub:
+    command: mosquitto_sub -h broker-mosquitto -t 'atuadores/sirene' -v
+    networks:
+      - rede-seguranca
+
+  # Atuador 2: Iluminação externa + TTS (simulado como Subscriber)
+  atuador-iluminacao-tts:
     build:
       context: .
       dockerfile: ./iots/Dockerfile
-    container_name: middleware-sub
-    volumes: 
-      - ./data:/usr/src/iot/data
+    container_name: atuador-iluminacao-tts
     depends_on:
       - broker-mosquitto
-    # CORREÇÃO: Força o contêiner a agir como Subscriber escutando o tópico
-    command: mosquitto_sub -h broker-mosquitto -t 'alarme/status' -v
+    command: mosquitto_sub -h broker-mosquitto -t 'atuadores/iluminacao' -t 'atuadores/tts' -v
+    networks:
+      - rede-seguranca
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    environment:
+      - TZ=America/Fortaleza
+    volumes:
+      - ./homeassistant:/config:Z
+    depends_on:
+      - broker-mosquitto
+    networks:
+      - rede-seguranca   # ajuste se a sua rede no compose tiver outro nome
+
+  proprietario-sip:
+    build:
+      context: .
+      dockerfile: ./proprietario/Dockerfile
+    container_name: proprietario-sip
+    depends_on:
+      - server-asterisk
+    ports:
+      - "8080:8080"
+    networks:
+      - rede-seguranca
+
+networks:
+  rede-seguranca:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  asterisk_spool:

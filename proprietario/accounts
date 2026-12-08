@@ -1,0 +1,1 @@
+<sip:1001@server-asterisk>;auth_pass=senha_sip;regint=60;answermode=manual

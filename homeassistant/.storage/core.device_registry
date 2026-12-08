@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "minor_version": 4,
+  "key": "core.device_registry",
+  "data": {
+    "devices": [
+      {"area_id":null,"config_entry_id":"01M99P1Q1Y9MQA77TEKAQANS4T","config_subentry_id":null,"configuration_url":null,"connections":[],"created_at":"2026-12-08T01:59:46.498451+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"20d9fa6c8319ceb003ac8a8b5f3340cb","identifiers":[["sun","01M99P1Q1Y9MQA77TEKAQANS4T"]],"labels":[],"composite_device_id":null,"composite_primary_config_entry":null,"split_at":null,"manufacturer":null,"model":null,"model_id":null,"modified_at":"2026-12-08T02:12:40.403758+00:00","name_by_user":null,"name":"Sol","has_composite_identifiers":false,"primary_config_entry":"01M99P1Q1Y9MQA77TEKAQANS4T","serial_number":null,"sw_version":null,"via_device_id":null},
+      {"area_id":null,"config_entry_id":"01M99P1QEA8ZE1NMCB5TCEXJ5W","config_subentry_id":null,"configuration_url":"homeassistant://config/backup","connections":[],"created_at":"2026-12-08T01:59:46.936869+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"d1bbc5f0a89e1012e0ff2857e40549a5","identifiers":[["backup","backup_manager"]],"labels":[],"composite_device_id":null,"composite_primary_config_entry":null,"split_at":null,"manufacturer":"Home Assistant","model":"Home Assistant Backup","model_id":null,"modified_at":"2026-12-08T01:59:46.937019+00:00","name_by_user":null,"name":"Backup","has_composite_identifiers":false,"primary_config_entry":"01M99P1QEA8ZE1NMCB5TCEXJ5W","serial_number":null,"sw_version":"2026.12.1","via_device_id":null},
+      {"area_id":null,"config_entry_id":"01M99PBBGW46VPBYT8HJ3PEPPA","config_subentry_id":null,"configuration_url":null,"connections":[],"created_at":"2026-12-08T02:05:02.998025+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"10c16ff163eab3512abe870a02bf5c8a","identifiers":[["google_translate","01M99PBBGW46VPBYT8HJ3PEPPA"]],"labels":[],"composite_device_id":null,"composite_primary_config_entry":null,"split_at":null,"manufacturer":"Google","model":"Google Translate TTS","model_id":null,"modified_at":"2026-12-08T02:05:02.998198+00:00","name_by_user":null,"name":"Google Translate en com","has_composite_identifiers":false,"primary_config_entry":"01M99PBBGW46VPBYT8HJ3PEPPA","serial_number":null,"sw_version":null,"via_device_id":null}
+    ],
+    "child_devices": [],
+    "deleted_devices": []
+  }
+}

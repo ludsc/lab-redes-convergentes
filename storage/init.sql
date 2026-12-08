@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS seguranca_residencial;
+USE seguranca_residencial;
+
+CREATE TABLE IF NOT EXISTS ocorrencias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    dispositivo VARCHAR(100) NOT NULL,
+    localizacao VARCHAR(100) NOT NULL,
+    caminho_midia VARCHAR(255) DEFAULT NULL,
+    nivel_alerta VARCHAR(30) DEFAULT 'CRITICO',
+    latencia_ms INT DEFAULT NULL
+);
+
+CREATE TABLE IF NOT EXISTS acoes_dissuasao (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ocorrencia_id INT NOT NULL,
+    tipo_acao VARCHAR(50) NOT NULL, -- Ex: SIRENE, ILUMINACAO, TTS
+    comando VARCHAR(100) NOT NULL,
+    executado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencias(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS notificacoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ocorrencia_id INT NOT NULL,
+    canal VARCHAR(50) NOT NULL, -- Ex: SIP_ASTERISK, TELEGRAM, PUSH
+    destinatario VARCHAR(100) NOT NULL,
+    status VARCHAR(50) NOT NULL, -- Ex: ENVIADO, PENDENTE, FALHA
+    enviado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencias(id) ON DELETE CASCADE
+);

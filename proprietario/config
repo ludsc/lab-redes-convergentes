@@ -1,0 +1,9 @@
+audio_player    none
+audio_source    aufile,/root/.baresip/silencio.wav
+audio_alert     none
+module_path     /usr/lib/baresip/modules
+module          stdio.so
+module          g711.so
+module          aufile.so
+module          account.so
+module          menu.so
