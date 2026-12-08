@@ -6,12 +6,14 @@ Este projeto implementa um sistema integrado de segurança residencial utilizand
 
 ## 1. Arquitetura e Serviços
 
+![Arquitetura do Laboratório](./.imgs/diagrama-convergente.webp)
+
 Todos os containers se comunicam em uma rede Docker bridge (`rede-seguranca`):
 
 | Serviço | Container | Porta(s) | Função |
 | :--- | :--- | :--- | :--- |
 | **Mosquitto** | `broker-mosquitto` | `1883` | Broker MQTT central para troca de mensagens entre sensores, middleware, Asterisk e Home Assistant. |
-| **MySQL 8.0** | `db-mysql` | `3306` | Banco de dados `seguranca_residencial` para registro de ocorrências. |
+| **MySQL 8.0** | `db-mysql` | `3306` | Banco de dados `seguranca_residencial` para registro de tabelas (ocorrencias, acoes_dissuasao e notificacoes) em horário local. |
 | **Middleware** | `middleware` | — | Consome alertas do MQTT, grava no MySQL, aciona atuadores e cria arquivos `.call` no volume `asterisk_spool`. |
 | **Asterisk** | `server-asterisk` | `5060/udp`, `10000-10020/udp` | Central SIP que dispara a ligação para o ramal `1001`, executa a URA (`alerta-invasao`) e publica comandos MQTT via DTMF. |
 | **Atuador Sirene** | `atuador-sirene` | — | Subscriber MQTT escutando o tópico `atuadores/sirene`. |
@@ -26,6 +28,8 @@ Todos os containers se comunicam em uma rede Docker bridge (`rede-seguranca`):
 ```text
 lab-redes-convergentes/
 ├── docker-compose.yml          # Orquestração de todos os serviços e volumes
+├── backup_diario.sh            # Realiza a rotina de backup  
+├── simular_invasao.sh          # Simula uma invasão
 ├── homeassistant/              # Configurações do Home Assistant (configuration.yaml)
 ├── iots/                       # Dockerfile dos atuadores e mosquitto.conf
 ├── middleware/                 # Aplicação Python/Node integrando MQTT, MySQL e Spool
@@ -120,6 +124,23 @@ docker exec -it atuador-sirene mosquitto_pub -h broker-mosquitto \
 docker compose ps
 ```
 
+### Ver informações relevantes no banco
+
+```bash
+docker exec -e MYSQL_PWD=senha_segura db-mysql mysql -t -ulucas seguranca_residencial -e "SELECT * FROM ocorrencias ORDER BY id DESC LIMIT 5;"
+
+docker exec -e MYSQL_PWD=senha_segura db-mysql mysql -t -ulucas seguranca_residencial -e "
+SELECT * FROM ocorrencias ORDER BY id DESC LIMIT 5;
+SELECT * FROM acoes_dissuasao ORDER BY id DESC LIMIT 6;
+SELECT * FROM notificacoes ORDER BY id DESC LIMIT 5;"
+```
+### Extrair informações do backup
+```bash
+ULTIMO=$(ls -t backups/backup_seguranca_*.tar.gz | head -n 1)
+rm -rf backups/inspecao && mkdir -p backups/inspecao
+tar -xzvf "$ULTIMO" -C backups/inspecao
+ls -lh backups/inspecao
+```
 ### Acompanhar logs dos serviços
 ```bash
 docker logs -f middleware
