@@ -4,57 +4,57 @@
   "key": "core.restore_state",
   "data": [
     {
-      "state": {"entity_id":"conversation.home_assistant","state":"unknown","attributes":{"friendly_name":"Home Assistant","supported_features":1},"last_changed":"2026-12-08T18:46:35.823639+00:00","last_reported":"2026-12-08T18:46:35.823639+00:00","last_updated":"2026-12-08T18:46:35.823639+00:00","context":{"id":"01M9BFN8HFRF7CGXSE7KSPRYZF","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"conversation.home_assistant","state":"unknown","attributes":{"friendly_name":"Home Assistant","supported_features":1},"last_changed":"2026-12-08T23:14:16.530897+00:00","last_reported":"2026-12-08T23:14:16.530897+00:00","last_updated":"2026-12-08T23:14:16.530897+00:00","context":{"id":"01M9BYZCTJXHVAH3880E51QCDP","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
       "entity_registry_id": null
     },
     {
-      "state": {"entity_id":"event.backup_automatic_backup","state":"unknown","attributes":{"event_types":["completed","failed","in_progress"],"event_type":null,"friendly_name":"Backup Automatic backup"},"last_changed":"2026-12-08T18:46:35.887082+00:00","last_reported":"2026-12-08T18:46:35.887082+00:00","last_updated":"2026-12-08T18:46:35.887082+00:00","context":{"id":"01M9BFN8KFQFJ71QGQC4GSZH4J","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"event.backup_automatic_backup","state":"unknown","attributes":{"event_types":["completed","failed","in_progress"],"event_type":null,"friendly_name":"Backup Automatic backup"},"last_changed":"2026-12-08T23:14:16.733552+00:00","last_reported":"2026-12-08T23:14:16.733552+00:00","last_updated":"2026-12-08T23:14:16.733552+00:00","context":{"id":"01M9BYZD0XRPXD6AHB65RP3RBJ","parent_id":null,"user_id":null}},
       "extra_data": {
         "last_event_type": null,
         "last_event_attributes": null
       },
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
       "entity_registry_id": "9e537dcdcaeefeef355de840bbe5d57a"
     },
     {
-      "state": {"entity_id":"person.eu","state":"unknown","attributes":{"editable":true,"id":"eu","device_trackers":[],"in_zones":[],"user_id":"fa858c3f7cd248b697414efb4eaace99","friendly_name":"eu"},"last_changed":"2026-12-08T18:46:36.360251+00:00","last_reported":"2026-12-08T18:46:38.322336+00:00","last_updated":"2026-12-08T18:46:38.322336+00:00","context":{"id":"01M9BFNAZJ3KHJK3T99G7E59Z4","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"person.eu","state":"unknown","attributes":{"editable":true,"id":"eu","device_trackers":[],"in_zones":[],"source":"person.eu","user_id":"fa858c3f7cd248b697414efb4eaace99","friendly_name":"eu"},"last_changed":"2026-12-08T23:14:17.904369+00:00","last_reported":"2026-12-08T23:14:17.904369+00:00","last_updated":"2026-12-08T23:14:17.904369+00:00","context":{"id":"01M9BYZE5GMHY92GNGH3VF9A8F","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
       "entity_registry_id": "76e98de87dbef16f15d6e1d2bcd9d486"
     },
     {
-      "state": {"entity_id":"sensor.alerta_de_invasao","state":"CRITICO - Fundos - Muro Leste","attributes":{"dispositivo":"sensor_pir_02","localizacao":"Fundos - Muro Leste","nivel":"CRITICO","midia":"/videos/2026-12-08_17-15-33_fundos.mp4","icon":"mdi:motion-sensor","friendly_name":"Alerta de Invasão"},"last_changed":"2026-12-08T20:15:37.596040+00:00","last_reported":"2026-12-08T20:15:37.596040+00:00","last_updated":"2026-12-08T20:15:37.596040+00:00","context":{"id":"01M9BMR93WKJ5X1ASP2NXHDXHC","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"switch.sirene_de_seguranca","state":"unknown","attributes":{"icon":"mdi:bullhorn","friendly_name":"Sirene de Segurança"},"last_changed":"2026-12-08T23:14:20.811340+00:00","last_reported":"2026-12-08T23:14:20.811340+00:00","last_updated":"2026-12-08T23:14:20.811340+00:00","context":{"id":"01M9BYZH0BASRDQQCQ3WMP9FD7","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
+      "entity_registry_id": null
+    },
+    {
+      "state": {"entity_id":"switch.iluminacao_externa","state":"unknown","attributes":{"icon":"mdi:lightbulb-on","friendly_name":"Iluminação Externa"},"last_changed":"2026-12-08T23:14:20.811475+00:00","last_reported":"2026-12-08T23:14:20.811475+00:00","last_updated":"2026-12-08T23:14:20.811475+00:00","context":{"id":"01M9BYZH0BY1PA3368SH4SXHSD","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
+      "entity_registry_id": null
+    },
+    {
+      "state": {"entity_id":"sensor.alerta_de_invasao","state":"unknown","attributes":{"icon":"mdi:motion-sensor","friendly_name":"Alerta de Invasão"},"last_changed":"2026-12-08T23:14:20.811640+00:00","last_reported":"2026-12-08T23:14:20.811640+00:00","last_updated":"2026-12-08T23:14:20.811640+00:00","context":{"id":"01M9BYZH0BJV5VDFK0MFP161Z0","parent_id":null,"user_id":null}},
       "extra_data": {
-        "native_value": "CRITICO - Fundos - Muro Leste",
+        "native_value": null,
         "native_unit_of_measurement": null
       },
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
       "entity_registry_id": null
     },
     {
-      "state": {"entity_id":"button.disparar_alarme_de_invasao","state":"2026-12-08T19:53:02.376092+00:00","attributes":{"icon":"mdi:alarm-light","friendly_name":"Disparar Alarme de Invasão"},"last_changed":"2026-12-08T19:53:02.376176+00:00","last_reported":"2026-12-08T19:53:02.376176+00:00","last_updated":"2026-12-08T19:53:02.376176+00:00","context":{"id":"01M9BKEXN7SHHEY3NE2AJQ15E9","parent_id":null,"user_id":"fa858c3f7cd248b697414efb4eaace99"}},
+      "state": {"entity_id":"button.disparar_alarme_de_invasao","state":"2026-12-08T19:53:02.376092+00:00","attributes":{"icon":"mdi:alarm-light","friendly_name":"Disparar Alarme de Invasão"},"last_changed":"2026-12-08T23:14:20.811708+00:00","last_reported":"2026-12-08T23:14:20.811708+00:00","last_updated":"2026-12-08T23:14:20.811708+00:00","context":{"id":"01M9BYZH0BKV8097CVNPM9K2AS","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
       "entity_registry_id": null
     },
     {
-      "state": {"entity_id":"switch.sirene_de_seguranca","state":"off","attributes":{"icon":"mdi:bullhorn","friendly_name":"Sirene de Segurança"},"last_changed":"2026-12-08T20:15:45.403322+00:00","last_reported":"2026-12-08T20:15:45.403322+00:00","last_updated":"2026-12-08T20:15:45.403322+00:00","context":{"id":"01M9BMRGQV9P0GJ9QTZNCXPXVY","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"tts.google_translate_en_com","state":"unknown","attributes":{"friendly_name":"Google Translate en com"},"last_changed":"2026-12-08T23:14:20.832977+00:00","last_reported":"2026-12-08T23:14:20.832977+00:00","last_updated":"2026-12-08T23:14:20.832977+00:00","context":{"id":"01M9BYZH10GQMQKM9CNAG0QRXH","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
-      "entity_registry_id": null
-    },
-    {
-      "state": {"entity_id":"switch.iluminacao_externa","state":"off","attributes":{"icon":"mdi:lightbulb-on","friendly_name":"Iluminação Externa"},"last_changed":"2026-12-08T18:50:53.131598+00:00","last_reported":"2026-12-08T18:50:53.131598+00:00","last_updated":"2026-12-08T18:50:53.131598+00:00","context":{"id":"01M9BFX3T90BV2B56HY693F0S9","parent_id":null,"user_id":"fa858c3f7cd248b697414efb4eaace99"}},
-      "extra_data": null,
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
-      "entity_registry_id": null
-    },
-    {
-      "state": {"entity_id":"tts.google_translate_en_com","state":"unknown","attributes":{"friendly_name":"Google Translate en com"},"last_changed":"2026-12-08T18:46:38.077180+00:00","last_reported":"2026-12-08T18:46:38.077180+00:00","last_updated":"2026-12-08T18:46:38.077180+00:00","context":{"id":"01M9BFNAQXTN6G5TVKQYHZ3073","parent_id":null,"user_id":null}},
-      "extra_data": null,
-      "last_seen": "2026-12-08T20:16:38.329012+00:00",
+      "last_seen": "2026-12-08T23:14:20.852640+00:00",
       "entity_registry_id": "181f831a88c4f6a0aadd88606e24c10e"
     }
   ]
