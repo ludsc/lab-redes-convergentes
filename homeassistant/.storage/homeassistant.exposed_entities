@@ -39,6 +39,20 @@
             "should_expose": false
           }
         }
+      },
+      "button.disparar_alarme_de_invasao": {
+        "assistants": {
+          "conversation": {
+            "should_expose": false
+          }
+        }
+      },
+      "switch.iluminacao_externa": {
+        "assistants": {
+          "conversation": {
+            "should_expose": true
+          }
+        }
       }
     }
   }

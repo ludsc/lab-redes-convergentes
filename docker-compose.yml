@@ -12,11 +12,13 @@ services:
   db-mysql:
     image: mysql:8.0
     container_name: db-mysql
+    command: --default-time-zone='-03:00'
     environment:
       MYSQL_ROOT_PASSWORD: root_password
       MYSQL_DATABASE: seguranca_residencial
       MYSQL_USER: lucas
       MYSQL_PASSWORD: senha_segura
+      TZ: America/Fortaleza
     ports:
       - "3306:3306"
     volumes:

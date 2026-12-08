@@ -6,6 +6,13 @@
     "core": {
       "onboarded_version": "2026.12.1",
       "onboarded_date": "2026-12-08T02:05:06.020Z"
+    },
+    "home": {
+      "favorite_entities": [
+        "sensor.alerta_de_invasao",
+        "button.disparar_alarme_de_invasao",
+        "switch.iluminacao_externa"
+      ]
     }
   }
 }

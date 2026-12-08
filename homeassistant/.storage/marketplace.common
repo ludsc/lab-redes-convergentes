@@ -4,7 +4,10 @@
   "key": "marketplace.common",
   "data": {
     "archived_repositories": [],
-    "renamed_repositories": {},
+    "renamed_repositories": {
+      "kewe87/hass_nuki_ng": "kewe87/nuki-plus",
+      "johnstonjay/orchestra-of-lights-ha": "HomeLab-jay/orchestra-of-lights-ha"
+    },
     "ignored_repositories": [],
     "custom_repositories": []
   }

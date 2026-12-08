@@ -27,47 +27,56 @@ def conectar_banco():
     raise RuntimeError("Não foi possível conectar ao MySQL.")
 
 
+
 def registrar_no_banco(dados, latencia_ms):
     conn = conectar_banco()
     cursor = conn.cursor()
+    try:
+        # 1. Grava a ocorrência principal
+        cursor.execute(
+            """
+            INSERT INTO ocorrencias (dispositivo, localizacao, caminho_midia, nivel_alerta, latencia_ms)
+            VALUES (%s, %s, %s, %s, %s)
+            """,
+            (
+                dados.get("dispositivo", "sensor_desconhecido"),
+                dados.get("localizacao", "nao_informada"),
+                dados.get("midia", None),
+                dados.get("nivel", "CRITICO"),
+                latencia_ms,
+            ),
+        )
+        ocorrencia_id = cursor.lastrowid
 
-    # 1. Grava a ocorrência principal
-    cursor.execute(
-        """
-        INSERT INTO ocorrencias (dispositivo, localizacao, caminho_midia, nivel_alerta, latencia_ms)
-        VALUES (%s, %s, %s, %s, %s)
-        """,
-        (
-            dados.get("dispositivo", "sensor_desconhecido"),
-            dados.get("localizacao", "nao_informada"),
-            dados.get("midia", None),
-            dados.get("nivel", "CRITICO"),
-            latencia_ms,
-        ),
-    )
-    ocorrencia_id = cursor.lastrowid
+        # 2. Grava as ações de dissuasão disparadas
+        acoes = [
+            (ocorrencia_id, "SIRENE", "LIGAR"),
+            (ocorrencia_id, "ILUMINACAO", "LIGAR_REFLETORES"),
+            (ocorrencia_id, "TTS", "ALERTA_INVASAO_PERIMETRO"),
+        ]
+        cursor.executemany(
+            "INSERT INTO acoes_dissuasao (ocorrencia_id, tipo_acao, comando) VALUES (%s, %s, %s)",
+            acoes,
+        )
 
-    # 2. Grava as ações de dissuasão disparadas
-    acoes = [
-        (ocorrencia_id, "SIRENE", "LIGAR"),
-        (ocorrencia_id, "ILUMINACAO", "LIGAR_REFLETORES"),
-        (ocorrencia_id, "TTS", "ALERTA_INVASAO_PERIMETRO"),
-    ]
-    cursor.executemany(
-        "INSERT INTO acoes_dissuasao (ocorrencia_id, tipo_acao, comando) VALUES (%s, %s, %s)",
-        acoes,
-    )
+        # 3. Dispara a chamada SIP no Asterisk e registra o status
+        status_sip = disparar_chamada_sip(ocorrencia_id)
+        cursor.execute(
+            """
+            INSERT INTO notificacoes (ocorrencia_id, canal, destinatario, status)
+            VALUES (%s, %s, %s, %s)
+            """,
+            (ocorrencia_id, "SIP_ASTERISK", "ramal_1001_proprietario", status_sip),
+        )
 
-    # 3. Dispara a chamada SIP no Asterisk e registra o status
-    status_sip = disparar_chamada_sip(ocorrencia_id)
-    cursor.execute(
-        """
-        INSERT INTO notificacoes (ocorrencia_id, canal, destinatario, status)
-        VALUES (%s, %s, %s, %s)
-        """,
-        (ocorrencia_id, "SIP_ASTERISK", "ramal_1001_proprietario", status_sip),
-    )
-
+        conn.commit()
+        print(f"[DB] Ocorrência #{ocorrencia_id} gravada com sucesso no MySQL.")
+    except Exception as e:
+        conn.rollback()
+        print(f"[DB] Erro ao gravar no MySQL: {e}")
+    finally:
+        cursor.close()
+        conn.close()
 
 def disparar_chamada_sip(ocorrencia_id):
     spool_dir = "/spool"
