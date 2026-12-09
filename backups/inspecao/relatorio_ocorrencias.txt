@@ -1,0 +1,18 @@
++----+---------------------+----------------+---------------------+--------------+
+| id | data_hora           | dispositivo    | localizacao         | nivel_alerta |
++----+---------------------+----------------+---------------------+--------------+
+| 14 | 2026-12-08 20:40:10 | sensor_pir_ha  | Portao Principal    | CRITICO      |
+| 13 | 2026-12-08 20:39:59 | cam_garagem_01 | Garagem             | CRITICO      |
+| 12 | 2026-12-08 20:39:45 | sensor_pir_01  | Portao Principal    | CRITICO      |
+| 11 | 2026-12-08 20:35:05 | sensor_pir_01  | Portao Principal    | CRITICO      |
+| 10 | 2026-12-08 20:34:51 | sensor_pir_01  | Portao Principal    | CRITICO      |
+|  9 | 2026-12-08 20:34:38 | sensor_pir_01  | Portao Principal    | CRITICO      |
+|  8 | 2026-12-08 20:34:22 | cam_garagem_01 | Garagem             | CRITICO      |
+|  7 | 2026-12-08 20:33:01 | sensor_pir_02  | Fundos - Muro Leste | CRITICO      |
+|  6 | 2026-12-08 20:22:10 | sensor_pir_01  | Portao Principal    | CRITICO      |
+|  5 | 2026-12-08 20:14:49 | cam_garagem_01 | Garagem             | CRITICO      |
+|  4 | 2026-12-08 20:14:29 | sensor_pir_02  | Fundos - Muro Leste | CRITICO      |
+|  3 | 2026-12-08 17:15:37 | sensor_pir_02  | Fundos - Muro Leste | CRITICO      |
+|  2 | 2026-12-08 16:53:02 | sensor_pir_ha  | Portao Principal    | CRITICO      |
+|  1 | 2026-12-08 19:30:33 | sensor_pir_ha  | Portao Principal    | CRITICO      |
++----+---------------------+----------------+---------------------+--------------+

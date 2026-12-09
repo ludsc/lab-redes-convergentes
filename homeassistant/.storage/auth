@@ -81,9 +81,9 @@
         "access_token_expiration": 1800.0,
         "token": "ee6bcdb7882f1a5c53289c94d592451e4e7558e1358096bffef3eb710cc4f702e867c000006735b6115de060dd7c4642a434eca5853e0a98adaba1f5bb1fe8af",
         "jwt_key": "70b167df5dee1c144ff5263faf32a466080c90cd0c6aab9a2f1d202a319345f19c7369a77aeeb4512c6ccb5ad0796c2d0ea006f3b376380949fe2b6d5e92a929",
-        "last_used_at": "2026-12-08T19:58:28.785840+00:00",
+        "last_used_at": "2026-12-09T00:52:35.797732+00:00",
         "last_used_ip": "172.18.0.1",
-        "expire_at": 1804535908.78584,
+        "expire_at": 1804553555.797732,
         "credential_id": "4da5d79fde1d4fd5ae9337a485ef897e",
         "version": "2026.12.1"
       }

@@ -1,0 +1,46 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+mqtt:
+  button:
+    - name: "Disparar Alarme de Invasão"
+      command_topic: "seguranca/invasao"
+      payload_press: '{"dispositivo": "sensor_pir_ha", "localizacao": "Portao Principal", "nivel": "CRITICO", "midia": "/videos/portao_principal.mp4"}'
+      icon: mdi:alarm-light
+
+  sensor:
+    - name: "Alerta de Invasão"
+      state_topic: "seguranca/invasao"
+      value_template: "{{ value_json.nivel }} - {{ value_json.localizacao }}"
+      json_attributes_topic: "seguranca/invasao"
+      icon: mdi:motion-sensor
+
+  switch:
+    - name: "Sirene de Segurança"
+      command_topic: "atuadores/sirene"
+      state_topic: "atuadores/sirene"
+      payload_on: "LIGAR"
+      payload_off: "DESLIGAR"
+      state_on: "LIGAR"
+      state_off: "DESLIGAR"
+      icon: mdi:bullhorn
+
+    - name: "Iluminação Externa"
+      command_topic: "atuadores/iluminacao"
+      state_topic: "atuadores/iluminacao"
+      payload_on: "LIGAR"
+      payload_off: "DESLIGAR"
+      state_on: "LIGAR"
+      state_off: "DESLIGAR"
+      icon: mdi:lightbulb-on
+
+

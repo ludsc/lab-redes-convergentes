@@ -1,1 +1,0 @@
-2026-12-08 20:14:11.204-03:00 WARNING (Recorder) [homeassistant.components.recorder.util] The system could not validate that the sqlite3 database at /config/home-assistant_v2.db was shutdown cleanly
